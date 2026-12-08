@@ -1,17 +1,17 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { getImages, fileUrl } from '../services/api';
-import { Loader2 } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { getImages, fileUrl } from "../services/api";
+import { Loader2 } from "lucide-react";
 
 export default function ImageList() {
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   useEffect(() => {
     getImages()
       .then((r) => setImages(r.data))
-      .catch(() => setError('Failed to load images.'))
+      .catch(() => setError("Failed to load images."))
       .finally(() => setLoading(false));
   }, []);
 
@@ -24,7 +24,11 @@ export default function ImageList() {
   }
 
   if (error) {
-    return <div className="flex h-[60vh] items-center justify-center text-red-600">{error}</div>;
+    return (
+      <div className="flex h-[60vh] items-center justify-center text-red-600">
+        {error}
+      </div>
+    );
   }
 
   return (
@@ -33,7 +37,10 @@ export default function ImageList() {
       {images.length === 0 && (
         <div className="flex h-[50vh] flex-col items-center justify-center gap-2 text-sm text-slate-500">
           <span>No images yet.</span>
-          <Link to="/upload" className="font-medium text-indigo-600 hover:text-indigo-700">
+          <Link
+            to="/upload"
+            className="font-medium text-indigo-600 hover:text-indigo-700"
+          >
             Upload one!
           </Link>
         </div>
@@ -54,11 +61,18 @@ export default function ImageList() {
               )}
             </div>
             <div className="p-4">
-              <h3 className="truncate text-sm font-semibold text-slate-900">{img.title}</h3>
+              <h3 className="truncate text-sm font-semibold text-slate-900">
+                {img.title}
+              </h3>
               <p className="mt-1 text-xs text-slate-500">
-                {(img.fileSize / 1024).toFixed(1)} KB &bull; {new Date(img.createdAt).toLocaleDateString()}
+                {(img.fileSize / 1024).toFixed(1)} KB &bull;{" "}
+                {new Date(img.createdAt).toLocaleDateString()}
               </p>
-              {img.description && <p className="mt-2 truncate text-xs text-slate-500">{img.description}</p>}
+              {img.description && (
+                <p className="mt-2 truncate text-xs text-slate-500">
+                  {img.description}
+                </p>
+              )}
             </div>
           </Link>
         ))}

@@ -1,10 +1,10 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Toaster } from 'react-hot-toast';
-import Navbar from './components/Navbar';
-import ImageList from './pages/ImageList';
-import ImageUpload from './pages/ImageUpload';
-import ImageDetail from './pages/ImageDetail';
-import ImageEdit from './pages/ImageEdit';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
+import Navbar from "./components/Navbar";
+import ImageList from "./pages/ImageList";
+import ImageUpload from "./pages/ImageUpload";
+import ImageDetail from "./pages/ImageDetail";
+import ImageEdit from "./pages/ImageEdit";
 
 export default function App() {
   return (

@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @layer base {
-	body {
-		@apply min-h-screen bg-slate-50 text-slate-900 antialiased;
-	}
+  body {
+    @apply min-h-screen bg-slate-50 text-slate-900 antialiased;
+  }
 
-	a {
-		@apply text-inherit no-underline;
-	}
+  a {
+    @apply text-inherit no-underline;
+  }
 
-	img {
-		@apply block max-w-full;
-	}
+  img {
+    @apply block max-w-full;
+  }
 }
